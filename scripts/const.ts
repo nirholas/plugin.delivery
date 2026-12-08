@@ -1,5 +1,6 @@
 import { readJSONSync } from 'fs-extra';
 import { readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 
 export const root = resolve(__dirname, '..');
@@ -37,4 +38,4 @@ export const category = [
   'web-search',
 ];
 
-export const config = require('../.i18nrc.js');
+export const config = createRequire(import.meta.url)('../.i18nrc.js');

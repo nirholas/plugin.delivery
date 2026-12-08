@@ -29,7 +29,7 @@ const updateAwesome = (filePath: string, md: string, plugins) => {
   writeFileSync(filePath, newMd, 'utf8');
 };
 
-const runUpdateAwesome = () => {
+export const runUpdateAwesome = () => {
   const readmeCn = readFileSync(readmeCnPath, 'utf8');
   const readme = readFileSync(readmePath, 'utf8');
   const index = readJSONSync(indexPath);
@@ -38,5 +38,3 @@ const runUpdateAwesome = () => {
   updateAwesome(readmeCnPath, readmeCn, indexCn.plugins);
 };
 
-// Disabled - README updates are now manual
-// runUpdateAwesome();

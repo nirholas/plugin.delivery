@@ -56,7 +56,9 @@ const syncCollections = async () => {
     try {
       rmSync(resolve(pluginsDir, `${identifier}.json`));
       consola.warn(`Remove expire plugin ${identifier}`);
-    } catch {}
+    } catch (error) {
+      consola.warn(`Could not remove expire plugin ${identifier}`, error);
+    }
   }
 };
 
@@ -69,7 +71,7 @@ const syncExistPlugins = async () => {
       try {
         const pluginManifest: PluginMainifest = readJSONSync(filePath);
         const res = await fetch(pluginManifest.manifest);
-        const json: OpenaiMainifest | PluginMainifest | any = await res.json();
+        const json: Partial<OpenaiMainifest> & Partial<PluginMainifest> = await res.json();
         pluginManifest.identifier = json?.name_for_model || json?.identifier;
         pluginManifest.meta.avatar = json.logo_url || json?.meta?.avatar;
         if (!pluginManifest.identifier) return consola.warn(`Failed to sync ${plugin.name}`);

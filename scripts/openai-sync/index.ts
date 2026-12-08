@@ -27,7 +27,7 @@ export interface PluginMainifest {
 }
 
 const run = async () => {
-  let expireList: string[] = [];
+  const expireList: string[] = [];
   const list = await pMap(
     data,
     async ({ manifest, path, tags, overrides = {}, author, homepage }) => {

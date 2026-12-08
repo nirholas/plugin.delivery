@@ -3,8 +3,8 @@ interface PluginItem {
   homepage?: string;
   manifest: string;
   overrides?: {
-    manifest?: { [key: string]: any };
-    openapi?: { [key: string]: any };
+    manifest?: { [key: string]: unknown };
+    openapi?: { [key: string]: unknown };
   };
   path: string;
   tags?: string[];
