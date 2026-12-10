@@ -1,11 +1,23 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>plugin.delivery documentation</title>
-<meta name="description" content="AI Plugin Index - Function call plugins and tools for SperaxOS">
-<meta property="og:title" content="plugin.delivery documentation">
-<meta property="og:description" content="AI Plugin Index - Function call plugins and tools for SperaxOS">
+<title>plugin.delivery: index, SDK and gateway for function-calling AI plugins</title>
+<meta name="description" content="plugin.delivery is an open index, TypeScript SDK and gateway for function-calling AI plugins, with a catalog of 72 crypto and DeFi data plugins described by manifests and OpenAPI specs.">
+<link rel="canonical" href="https://plugin.delivery/">
+<meta property="og:title" content="plugin.delivery: index, SDK and gateway for function-calling AI plugins">
+<meta property="og:description" content="plugin.delivery is an open index, TypeScript SDK and gateway for function-calling AI plugins, with a catalog of 72 crypto and DeFi data plugins described by manifests and OpenAPI specs.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://plugin.delivery/">
+<meta property="og:site_name" content="plugin.delivery">
+<meta property="og:image" content="https://plugin.delivery/works.png">
+<meta property="og:image:alt" content="Flow from a user question through an AI assistant, the plugin index and gateway to an external API">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="plugin.delivery: index, SDK and gateway for function-calling AI plugins">
+<meta name="twitter:description" content="plugin.delivery is an open index, TypeScript SDK and gateway for function-calling AI plugins, with a catalog of 72 crypto and DeFi data plugins described by manifests and OpenAPI specs.">
+<meta name="twitter:image" content="https://plugin.delivery/works.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"plugin.delivery","description":"plugin.delivery is an open index, TypeScript SDK and gateway for function-calling AI plugins, with a catalog of 72 crypto and DeFi data plugins described by manifests and OpenAPI specs.","url":"https://plugin.delivery/","codeRepository":"https://github.com/nirholas/plugin.delivery","programmingLanguage":"TypeScript","author":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"}}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -70,22 +82,32 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 <section class="hero" style="border:0">
   <span class="eyebrow">nirholas / plugin.delivery</span>
   <h1>plugin.delivery</h1>
-  <p class="lede">AI Plugin Index - Function call plugins and tools for SperaxOS</p>
-  <div class="badges"><span class="badge">v1.0.0</span><span class="badge">SEE LICENSE IN LICENSE</span><span class="badge">TypeScript</span></div>
+  <p class="lede">An open index, TypeScript SDK and gateway for function-calling AI plugins. 72 plugins today, mostly crypto and DeFi data, each described by a manifest or an OpenAPI spec.</p>
+  <div class="badges"><span class="badge">72 plugins</span><span class="badge">18 locales</span><span class="badge">TypeScript</span></div>
   <div class="cta">
     <a class="btn" href="#start">Get started</a>
     <a class="btn ghost" href="https://github.com/nirholas/plugin.delivery">View source</a>
   </div>
-  <div class="install"><code>npm install plugin.delivery</code><button class="copy" type="button">Copy</button></div>
+  <div class="install"><code>git clone https://github.com/nirholas/plugin.delivery.git</code><button class="copy" type="button">Copy</button></div>
 </section>
 
-<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>What Is Plugin Delivery</h3><p>See the <a href="https://github.com/nirholas/plugin.delivery#readme">full documentation</a> for details.</p></div><div class="card"><h3>How It Works</h3><p>See the <a href="https://github.com/nirholas/plugin.delivery#readme">full documentation</a> for details.</p></div><div class="card"><h3>Plugin Types</h3><p>See the <a href="https://github.com/nirholas/plugin.delivery#readme">full documentation</a> for details.</p></div><div class="card"><h3>Default Plugins</h3><p>See the <a href="https://github.com/nirholas/plugin.delivery#readme">full documentation</a> for details.</p></div><div class="card"><h3>Markdown Plugins</h3><p>See the <a href="https://github.com/nirholas/plugin.delivery#readme">full documentation</a> for details.</p></div><div class="card"><h3>Standalone Plugins Artifacts</h3><p>See the <a href="https://github.com/nirholas/plugin.delivery#readme">full documentation</a> for details.</p></div></div></section>
+<section id="features"><h2 class="sec">What it does</h2><p class="sub">Four parts, all in the repository.</p><div class="grid">
+<div class="card"><h3>Plugin index</h3><p>72 plugin definitions in <code>src/</code>, built into <code>public/index.json</code> and one index per locale (18 locales).</p></div>
+<div class="card"><h3>Gateway</h3><p><code>@sperax/chat-plugins-gateway</code> resolves a plugin, validates its manifest, settings and arguments, then calls the plugin API or OpenAPI operation.</p></div>
+<div class="card"><h3>SDK</h3><p><code>@sperax/plugin-sdk</code> has the manifest and market schemas, error types, settings helpers and the iframe client.</p></div>
+<div class="card"><h3>Templates</h3><p>Six starters: basic, default, markdown, openapi, settings and standalone.</p></div>
+<div class="card"><h3>Four plugin types</h3><p>Default (JSON the AI explains), Markdown, Standalone (React or HTML in an iframe) and OpenAPI.</p></div>
+<div class="card"><h3>MCP endpoint</h3><p>A hosted MCP server at <code>modelcontextprotocol.name/mcp/plugin-delivery</code> exposes <code>search_plugins</code> and <code>get_plugin_info</code>.</p></div>
+</div></section>
 
 <section id="start">
   <h2 class="sec">Get started</h2>
-  <p class="sub">Install it, then run your first command.</p>
-  <pre><code>npm install plugin.delivery</code></pre>
-  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm run build</code></td><td><code>bun scripts/build.ts</code></td></tr><tr><td><code>npm run lint</code></td><td><code>eslint &quot;scripts/**/*.ts&quot; --fix</code></td></tr><tr><td><code>npm run test</code></td><td><code>bun scripts/test.ts</code></td></tr><tr><td><code>npm run dev</code></td><td><code>vercel dev</code></td></tr></tbody></table>
+  <p class="sub">Clone the repository, install, and build the index. The packages are workspace packages and are not published to npm from this repository.</p>
+  <pre><code>git clone https://github.com/nirholas/plugin.delivery.git
+cd plugin.delivery
+bun install
+bun run build</code></pre>
+  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>bun run build</code></td><td><code>bun scripts/build.ts</code></td></tr><tr><td><code>bun run lint</code></td><td><code>eslint &quot;scripts/**/*.ts&quot;</code></td></tr><tr><td><code>bun run test</code></td><td><code>bun scripts/test.ts</code></td></tr><tr><td><code>bun run dev</code></td><td><code>vercel dev</code></td></tr></tbody></table>
   <p><a href="./getting-started.md">Read the full getting started guide</a></p>
 </section>
 
@@ -136,7 +158,7 @@ bun dev</code></pre><pre><code>templates/standalone/
 </div>
 <footer class="site"><div class="wrap">
   <a href="https://github.com/nirholas/plugin.delivery">github.com/nirholas/plugin.delivery</a>
-  &middot; Documentation generated from this repository's own README and manifest.
+  &middot; Documentation written from this repository's own README and manifest.
 </div></footer>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{

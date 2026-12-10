@@ -1,18 +1,29 @@
 # plugin.delivery
 
-> AI plugin marketplace. SDK, gateway & developer tools for building function-calling plugins. OpenAPI compatible, multi-language support, Vercel edge deployment. Build chat plugins, AI tools & extensions. Primary use in cryptocurrency, DeFI, crypto trading, and blockchain analytics.
+> plugin.delivery is an open index, TypeScript SDK and gateway for function-calling AI plugins. The catalog holds 72 plugins, mostly crypto and DeFi data, each described by a manifest.json or an OpenAPI spec. Built for SperaxOS.
 
 ## Overview
 
-plugin.delivery is an open-source project by nirholas. AI plugin marketplace. SDK, gateway & developer tools for building function-calling plugins. OpenAPI compatible, multi-language support, Vercel edge deployment. Build chat plugins, AI tools & extensions. Primary use in cryptocurrency, DeFI, crypto trading, and blockchain analytics.
+- Plugin index: 72 definitions in src/, built by `bun run build` into public/index.json and one public/index.<locale>.json per locale (18 locales).
+- Gateway: packages/gateway (@sperax/chat-plugins-gateway) resolves a plugin from the index, validates manifest, settings and arguments, then calls the plugin API or its OpenAPI operation.
+- SDK: packages/sdk (@sperax/plugin-sdk) has the manifest and market schemas, error types, settings helpers and the speraxOS iframe client.
+- Templates: templates/ holds six starters (basic, default, markdown, openapi, settings, standalone).
+- Plugin types: default, markdown, standalone and OpenAPI.
+
+## Commands
+
+- `bun install`
+- `bun run build` builds the index
+- `bun run test` validates every plugin definition
+- `bun run format` generates translations (needs an OpenAI API key)
 
 ## Repository
 
 - URL: https://github.com/nirholas/plugin.delivery
 - Language: TypeScript
-- License: MIT
+- License: root LICENSE is all rights reserved; packages/sdk and packages/gateway carry MIT license files
 - Author: nirholas
 
 ## Contributing
 
-Contributions are welcome. See CONTRIBUTING.md for guidelines.
+See CONTRIBUTING.md and docs/SUBMIT_PLUGIN.md.

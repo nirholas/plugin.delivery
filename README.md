@@ -1,49 +1,43 @@
-<div align="center">    
-  
-# 🔌 Plugin Delivery
+# plugin.delivery
 
-<!-- three.ws:badges -->
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/plugin.delivery?style=flat&logo=github)](https://github.com/nirholas/plugin.delivery/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/plugin.delivery?style=flat)](https://github.com/nirholas/plugin.delivery/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/plugin.delivery/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/plugin.delivery/blob/HEAD/AGENTS.md)
-<!-- /three.ws:badges -->
+plugin.delivery is an open index, TypeScript SDK and gateway for function-calling AI plugins: each plugin is a manifest (hand-written `api` entries or an OpenAPI spec) that an AI chat client can discover, validate and call. The catalog holds 72 plugins, mostly crypto and DeFi data (CoinGecko, DeFiLlama, DexScreener, Lido, Uniswap, Jupiter and more), and the format is built for [SperaxOS](https://github.com/nirholas/SperaxOS).
 
+**Source:** [github.com/nirholas/plugin.delivery](https://github.com/nirholas/plugin.delivery) | [Docs](#documentation) | [Quick Start](#quick-start) | [FAQ](#faq)
 
-**AI Function Call Plugins & Tools for SperaxOS**
-**Source:** [github.com/nirholas/plugin.delivery](https://github.com/nirholas/plugin.delivery)
+> **Hosting status.** The docs site is served by GitHub Pages at `plugin.delivery`, and its HTTPS certificate is not issued yet, so open it over `http://plugin.delivery`. The plugin index and manifests under `public/` are not served from that host (`/index.json` returns 404), so the `https://plugin.delivery/...` URLs in the manifests are identifiers only for now. Use the files in this repository.
 
-The plugin.delivery host is offline while hosting is being migrated. The `https://plugin.delivery/...` URLs in the manifests below are the canonical plugin identifiers and will resolve again once the migration completes; the plugin catalog itself ships in this repository under `public/`.
-
-[📚 Docs](#documentation) • [🚀 Quick Start](#quick-start) • [📦 Templates](#plugin-templates) • [🎨 Plugin Types](#plugin-types) • [🔧 Development](#development)
-
-</div>
- 
 ---
 
-## What Is Plugin Delivery? 
-AI plugin marketplace. SDK, gateway & developer tools for building function-calling plugins. OpenAPI compatible, multi-language support, Vercel edge deployment. Build chat plugins, AI tools & extensions. Primary use in cryptocurrency, DeFI, crypto trading, and blockchain analytics. Compatible with ERC-8004 agents.
+## What Is plugin.delivery?
 
 | Feature | Description |
 |---------|-------------|
-| 📋 **Plugin Index** | JSON registry of AI-discoverable plugins |
-| ⚡ **Gateway Service** | Secure proxy routing function calls to plugin APIs |
-| 🛠️ **SDK** | TypeScript SDK for building custom plugins |
-| 🎨 **Templates** | 6 starter templates for different plugin types |
-| 🌍 **i18n** | 18 languages supported out of the box |
+| **Plugin Index** | JSON registry of 72 plugins (`src/*.json`), built into `public/index.json` plus one index per locale |
+| **Gateway** | `@sperax/chat-plugins-gateway`: resolves a plugin from the index, validates the manifest, settings and arguments, then calls the plugin API |
+| **SDK** | `@sperax/plugin-sdk`: manifest and market schemas (zod), error types, settings helpers and the `speraxOS` iframe client |
+| **Templates** | 6 starter templates in `templates/` |
+| **i18n** | 18 locales, generated from `locales/<plugin>.en-US.json` |
 
 ### How It Works
 
 ```
 User: "What's the price of ETH?"
-         │
-         ▼
-┌─────────────────────────────────────────────────────────┐
-│  SperaxOS discovers plugin from plugin.delivery index   │
-│  AI generates function call: getPrice(coin: "ethereum") │
-│  Gateway routes request to CoinGecko API                │
-│  Response rendered in chat (JSON, Markdown, or UI)      │
-└─────────────────────────────────────────────────────────┘
-         │
-         ▼
-AI: "ETH is currently trading at $3,450..."
+         |
+         v
++---------------------------------------------------------+
+|  SperaxOS discovers plugin from the plugin index        |
+|  AI generates function call: getPrice(coin: "ethereum") |
+|  Gateway routes request to the plugin API               |
+|  Response rendered in chat (JSON, Markdown, or UI)      |
++---------------------------------------------------------+
+```
+
+### Try the catalog
+
+```bash
+git clone https://github.com/nirholas/plugin.delivery.git
+cd plugin.delivery
+node -e "const i=require('./public/index.json'); console.log(i.plugins.length, i.plugins[0].identifier)"
 ```
 
 ---
@@ -85,7 +79,7 @@ Returns pre-formatted Markdown that displays directly in chat.
 }
 ```
 
-**Use when:** You want full control over formatting — tables, code blocks, headers, etc.
+**Use when:** You want full control over formatting: tables, code blocks, headers, etc.
 
 ### Standalone Plugins (Artifacts)
 
@@ -101,9 +95,7 @@ Embeds a full React/HTML application in an iframe within the chat.
 }
 ```
 
-**Use when:** You need rich interactivity — charts, forms, dashboards, embedded apps.
-
-> 💡 **Standalone plugins are SperaxOS's superpower** — they enable experiences beyond what ChatGPT plugins can do.
+**Use when:** You need rich interactivity: charts, forms, dashboards, embedded apps.
 
 ### OpenAPI Plugins
 
@@ -178,18 +170,16 @@ Embed external content:
 }
 ```
 
-### Function Calls from UI
+### Talking to the host from a standalone UI
 
-Standalone plugins can trigger additional function calls:
+Standalone plugins run in an iframe and message the host through the `speraxOS` client:
 
 ```typescript
 import { speraxOS } from '@sperax/plugin-sdk/client';
 
-// Trigger a new function call from your UI
-speraxOS.triggerFunctionCall({
-  name: 'getTokenDetails',
-  arguments: { token: 'ETH' }
-});
+// Read the payload the host passed in, then ask the host to show a message
+const payload = await speraxOS.getPluginPayload();
+speraxOS.setPluginMessage({ price: 3450 }, true); // true asks the AI to reply
 ```
 
 ---
@@ -332,20 +322,17 @@ vercel --prod
 
 ## Available Plugins
 
-### Production
+`src/` holds 72 plugin definitions. By category: 31 `stocks-finance`, 27 `tools`, 5 `gaming-entertainment`, 5 `science-education`, 4 `social`. A few of them:
 
-| Plugin | Description | Type | API |
-|--------|-------------|------|-----|
-| 🪙 **[CoinGecko Crypto](./src/coingecko.json)** | Prices, trends, market data for 1M+ tokens | OpenAPI | Free |
-| 🦙 **[DeFiLlama Analytics](./src/defillama.json)** | TVL, yields, stablecoins, protocol metrics | Default | Free |
+| Plugin | Description | Definition |
+|--------|-------------|------------|
+| **CoinGecko Crypto** | Prices, trends, market data | [`src/coingecko.json`](./src/coingecko.json) |
+| **DeFiLlama Analytics** | TVL, yields, stablecoins, protocol metrics | [`src/defillama.json`](./src/defillama.json) |
+| **DexScreener** | DEX pairs, volume, liquidity | [`src/dexscreener.json`](./src/dexscreener.json) |
+| **Gas Estimator** | EVM gas price estimates | [`src/gas-estimator.json`](./src/gas-estimator.json) |
+| **Lido** | Staking data | [`src/lido.json`](./src/lido.json) |
 
-### Coming Soon
-
-| Plugin | Description | Status |
-|--------|-------------|--------|
-| 📊 **DexScreener** | DEX pairs, volume, liquidity | Planned |
-| 💼 **Portfolio Tracker** | Multi-chain wallet aggregation | Planned |
-| ⛓️ **Chain Explorer** | Transaction lookup, gas prices | Planned |
+The full list is in [`public/index.json`](./public/index.json).
 
 ---
 
@@ -361,7 +348,7 @@ vercel --prod
 ```bash
 # Clone
 git clone https://github.com/nirholas/plugin.delivery.git
-cd plugins
+cd plugin.delivery
 
 # Install
 bun install
@@ -374,11 +361,11 @@ bun dev
 
 | Command | Description |
 |---------|-------------|
-| `bun dev` | Start local dev server |
-| `bun run format` | **Generate i18n translations (requires OpenAI API key)** |
+| `bun run dev` | Start local dev server (`vercel dev`) |
+| `bun run format` | Generate i18n translations (requires an OpenAI API key) |
 | `bun run build` | Build plugin index |
-| `bun test` | Run tests |
-| `bun lint` | Lint code |
+| `bun run test` | Validate every plugin definition against the schema (`scripts/test.ts`) |
+| `bun run lint` | Lint `scripts/` |
 
 ---
 
@@ -496,7 +483,7 @@ git push
 ### Project Structure
 
 ```
-plugins/
+plugin.delivery/
 ├── packages/
 │   ├── sdk/              # @sperax/plugin-sdk
 │   └── gateway/          # @sperax/chat-plugins-gateway
@@ -509,10 +496,11 @@ plugins/
 │   └── standalone/
 ├── public/               # Static files (auto-generated)
 │   ├── index.json        # Plugin registry
-│   └── openai/           # OpenAPI manifests
+│   └── <plugin>/         # Per-plugin manifest.json
 ├── src/                  # Plugin definitions
 ├── locales/              # i18n translations
-├── docs/                 # Documentation
+├── docs/                 # Documentation and the GitHub Pages site
+├── plugins/              # Claude Code plugin (add-index-plugin skill)
 └── api/                  # Serverless functions
 ```
 
@@ -530,10 +518,11 @@ Both packages live in this repository and are not published to the npm registry 
 ### SDK Usage
 
 ```typescript
-import { 
+import {
   pluginManifestSchema,
-  createPluginResponse,
-  PluginError 
+  getPluginSettingsFromRequest,
+  createErrorResponse,
+  PluginErrorType,
 } from '@sperax/plugin-sdk';
 
 // Client-side (in standalone UI)
@@ -547,13 +536,15 @@ import { speraxOS } from '@sperax/plugin-sdk/client';
 The Plugin Gateway securely routes function calls from SperaxOS to plugin APIs:
 
 ```
-SperaxOS → Gateway → Plugin API
-              │
-              ├── Auth injection
-              ├── Rate limiting
-              ├── Request logging
-              └── Response transform
+SperaxOS -> Gateway -> Plugin API
+              |
+              |-- fetch and validate the plugin index and manifest
+              |-- validate user settings and call arguments against the manifest schemas
+              |-- pass settings to the plugin in the X-Sperax-Plugin-Settings header
+              '-- call the manifest API, or the OpenAPI operation for openapi plugins
 ```
+
+The gateway reads the plugin index from `https://plugin.delivery` by default. Because that host does not serve `index.json` yet (see Hosting status), pass `pluginsIndexUrl` to the `Gateway` constructor, or `indexUrl` in the request payload, to point at an index you host.
 
 ### Self-Hosting
 
@@ -567,6 +558,46 @@ vercel --prod
 # Set in SperaxOS
 PLUGINS_GATEWAY_URL=https://your-gateway.vercel.app
 ```
+
+---
+
+## FAQ
+
+### What is plugin.delivery?
+
+An index, SDK and gateway for function-calling AI plugins. A plugin is a `manifest.json` that lists callable functions (or points at an OpenAPI spec) with JSON-schema parameters. The index (`public/index.json`) lists 72 of them; the gateway validates a call and forwards it to the plugin API.
+
+### What is a function-calling plugin?
+
+An HTTP API described to an AI model as a set of functions. The model emits a function call such as `getPrice(coin: "ethereum")`, the gateway checks the arguments against the manifest schema, calls the API, and the host renders the result as JSON, Markdown or an iframe UI.
+
+### Which plugin types are supported?
+
+Four: `default` (JSON that the AI explains), `markdown` (pre-formatted text), `standalone` (a React or HTML app in an iframe) and OpenAPI (generated from a spec). Each has a starter in `templates/` (6 templates in total).
+
+### How do I add my plugin to the index?
+
+Add `src/<identifier>.json` and `locales/<identifier>.en-US.json`, write `public/<identifier>/manifest.json`, run `bun run format` (needs an OpenAI API key, it generates the other 17 locales), then `bun run build` and `bun run test`, and open a pull request or a Plugin Submission issue. Full steps are under [Adding a New Plugin](#adding-a-new-plugin) and in [docs/SUBMIT_PLUGIN.md](./docs/SUBMIT_PLUGIN.md).
+
+### How many languages does the index support?
+
+18 locales, one `public/index.<locale>.json` each (ar, bg-BG, de-DE, en-US, es-ES, fa-IR, fr-FR, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, tr-TR, vi-VN, zh-CN, zh-TW), plus the default `public/index.json`.
+
+### How do plugins receive API keys?
+
+A manifest declares its keys under `settings` (a JSON schema; use `"format": "password"` for secrets). The gateway validates the user's settings against that schema and sends them to the plugin in the `X-Sperax-Plugin-Settings` header. Read them in a handler with `getPluginSettingsFromRequest(req)` from `@sperax/plugin-sdk`. Never put a key in a manifest.
+
+### Is there an MCP server for it?
+
+A hosted MCP endpoint is listed under [Live HTTP Deployment](#-live-http-deployment): `https://modelcontextprotocol.name/mcp/plugin-delivery`, with two tools, `search_plugins` and `get_plugin_info`.
+
+### Can I install the SDK from npm?
+
+Not from this repository. `@sperax/plugin-sdk` and `@sperax/chat-plugins-gateway` are pnpm workspace packages here. Clone the repo and run `pnpm install`.
+
+### What license does it use?
+
+The root [LICENSE](LICENSE) is all rights reserved. `packages/sdk` and `packages/gateway` have their own MIT license files.
 
 ---
 
@@ -592,9 +623,10 @@ We welcome contributions! See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 | Resource | URL |
 |----------|-----|
-| 🌐 **Plugin Index** | [`public/index.json`](public/index.json) in this repository (the plugin.delivery host is offline while hosting is migrated) |
+| 🌐 **Plugin Index** | [`public/index.json`](public/index.json) in this repository |
+| 📚 **Docs site** | [plugin.delivery](http://plugin.delivery) (HTTP only until its certificate is issued) |
 | 📦 **SDK** | [`packages/sdk`](packages/sdk) (workspace package, not yet published to npm) |
-| 🐙 **GitHub** | [github.com/nirholas/plugins](https://github.com/nirholas/plugin.delivery) |
+| 🐙 **GitHub** | [github.com/nirholas/plugin.delivery](https://github.com/nirholas/plugin.delivery) |
 | 🐦 **Twitter/X** | [@nichxbt](https://x.com/nichxbt) |
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/nirholas/plugin.delivery)
@@ -603,14 +635,14 @@ We welcome contributions! See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-All rights reserved. See [LICENSE](LICENSE).
+The repository root is all rights reserved. See [LICENSE](LICENSE). `packages/sdk` and `packages/gateway` each carry their own MIT `LICENSE` file.
 
 
 ---
 
 ## 🌐 Live HTTP Deployment
 
-**Plugin Delivery** is deployed and accessible over HTTP via [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) transport — no local installation required.
+**Plugin Delivery** is deployed and accessible over HTTP via [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) transport, with no local installation required.
 
 **Endpoint:**
 ```
@@ -666,9 +698,9 @@ curl -X POST https://modelcontextprotocol.name/mcp/plugin-delivery \
 ### Also Available On
 
 - **[SperaxOS](https://github.com/nirholas/SperaxOS)** - source for the MCP marketplace. The hosted marketplace is offline while hosting is being migrated.
-- **All 27 MCP servers** — See the full catalog at [modelcontextprotocol.name](https://modelcontextprotocol.name)
+- The full catalog of hosted MCP servers: [modelcontextprotocol.name](https://modelcontextprotocol.name)
 
-> Powered by [modelcontextprotocol.name](https://modelcontextprotocol.name) — the open MCP HTTP gateway
+> Powered by [modelcontextprotocol.name](https://modelcontextprotocol.name), an MCP HTTP gateway
 
 ## Star History
 

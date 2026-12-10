@@ -19,8 +19,9 @@ We take security seriously. If you discover a security vulnerability in Plugin D
 
 ### Do
 
-1. **Email:** Send details to security@sperax.io
-2. **Include:**
+1. **GitHub:** use [private vulnerability reporting](https://github.com/nirholas/plugin.delivery/security/advisories/new) on this repository, or
+2. **Email:** Send details to security@sperax.io
+3. **Include:**
    - Description of the vulnerability
    - Steps to reproduce
    - Potential impact

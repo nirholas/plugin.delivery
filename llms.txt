@@ -1,9 +1,11 @@
 # plugin.delivery
 
-> AI plugin marketplace. SDK, gateway & developer tools for building function-calling plugins. OpenAPI compatible, multi-language support, Vercel edge deployment. Build chat plugins, AI tools & extensions. Primary use in cryptocurrency, DeFI, crypto trading, and blockchain analytics.
+> plugin.delivery is an open index, TypeScript SDK and gateway for function-calling AI plugins. The catalog holds 72 plugins, mostly crypto and DeFi data, each described by a manifest.json or an OpenAPI spec. Built for SperaxOS.
 
 ## Links
 
 - Repository: https://github.com/nirholas/plugin.delivery
+- Docs site (GitHub Pages, HTTP until its certificate is issued): http://plugin.delivery
+- Plugin index in the repository: https://github.com/nirholas/plugin.delivery/blob/main/public/index.json
 - Author: https://github.com/nirholas
 - Full documentation: https://raw.githubusercontent.com/nirholas/plugin.delivery/main/llms-full.txt

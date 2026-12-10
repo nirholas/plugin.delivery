@@ -1,0 +1,19 @@
+# plugin.delivery
+
+> An open index, TypeScript SDK and gateway for function-calling AI plugins. The catalog holds 72 plugins, mostly crypto and DeFi data, each described by a manifest.json or an OpenAPI spec. Built for SperaxOS.
+
+Note: this site is served by GitHub Pages and its HTTPS certificate is not issued yet. The plugin index and manifests are not served from this host; they live in the repository under public/.
+
+## Docs
+
+- [Getting started](https://plugin.delivery/getting-started.md): clone, install, build and test
+- [Quick start](https://plugin.delivery/QUICK_START.md): build a first plugin from a template
+- [Plugin types](https://plugin.delivery/PLUGIN_TYPES.md): default, markdown, standalone and OpenAPI plugins
+- [Plugin manifest reference](https://plugin.delivery/PLUGIN_MANIFEST.md): manifest.json fields
+- [Submit a plugin](https://plugin.delivery/SUBMIT_PLUGIN.md): add a plugin to the index
+- [SDK API reference](https://plugin.delivery/SDK_API_REFERENCE.md): @sperax/plugin-sdk
+
+## Source
+
+- [GitHub repository](https://github.com/nirholas/plugin.delivery): code, README and FAQ
+- [Plugin index (public/index.json)](https://github.com/nirholas/plugin.delivery/blob/main/public/index.json): the full list of 72 plugins

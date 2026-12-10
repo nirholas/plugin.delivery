@@ -1,8 +1,23 @@
 {
   "name": "plugin.delivery",
   "version": "1.0.3",
-  "description": "AI Plugin Index - Function call plugins and tools for SperaxOS",
+  "description": "Index, SDK and gateway for function-calling AI plugins with OpenAPI manifests, focused on crypto and DeFi data. Built for SperaxOS.",
+  "keywords": [
+    "ai-plugins",
+    "function-calling",
+    "openapi",
+    "plugin-marketplace",
+    "plugin-sdk",
+    "plugin-gateway",
+    "defi",
+    "crypto",
+    "sperax",
+    "typescript"
+  ],
   "homepage": "https://plugin.delivery",
+  "bugs": {
+    "url": "https://github.com/nirholas/plugin.delivery/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/nirholas/plugin.delivery.git"
