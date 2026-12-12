@@ -73,7 +73,7 @@
     "commitlint": "^17",
     "cross-env": "^7",
     "eslint": "^8",
-    "father": "4.3.1",
+    "father": "4.6.45",
     "husky": "^8",
     "lint-staged": "^13",
     "prettier": "^3",
@@ -81,7 +81,7 @@
     "remark-cli": "^12",
     "semantic-release": "^21",
     "typescript": "^5",
-    "vercel": "^68.6.0",
+    "vercel": "^68.9.0",
     "vitest": "4.1.11"
   },
   "publishConfig": {
