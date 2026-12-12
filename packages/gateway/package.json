@@ -71,7 +71,7 @@
     "@vercel/node": "^36.0.0",
     "@vitest/coverage-v8": "4.1.11",
     "commitlint": "^17",
-    "cross-env": "^7",
+    "cross-env": "^10",
     "eslint": "^8",
     "father": "4.6.45",
     "husky": "^8",
