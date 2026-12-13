@@ -63,7 +63,7 @@
     "@sperax/plugin-sdk": "workspace:*",
     "ajv": "^8.18.0",
     "swagger-client": "^3",
-    "zod": "^4.6.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@commitlint/cli": "^17",
