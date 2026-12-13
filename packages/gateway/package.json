@@ -75,7 +75,7 @@
     "eslint": "^8",
     "father": "4.6.45",
     "husky": "^8",
-    "lint-staged": "^13",
+    "lint-staged": "^17",
     "prettier": "^3",
     "remark": "^14",
     "remark-cli": "^12",
