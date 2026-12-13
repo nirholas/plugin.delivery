@@ -218,8 +218,8 @@ importers:
         specifier: ^7.26.10
         version: 7.28.4
       '@cfworker/json-schema':
-        specifier: ^1
-        version: 1.12.8
+        specifier: ^4
+        version: 4.1.8
       '@sperax/plugin-sdk':
         specifier: workspace:*
         version: link:../sdk
@@ -471,11 +471,8 @@ packages:
   '@bytecodealliance/preview2-shim@0.17.6':
     resolution: {integrity: sha512-n3cM88gTen5980UOBAD6xDcNNL3ocTK8keab21bpx1ONdA+ARj7uD1qoFxOWCyKlkpSi195FH+GeAut7Oc6zZw==}
 
-  '@cfworker/json-schema@1.12.8':
-    resolution: {integrity: sha512-hi//AkiNRh5e8yLtpmRHnboHX051bow36+sn68f7yB163vOd3EDpUzUKH/wuNETFAyZAovsAHGAyMt+6oVb2Xg==}
-
-  '@cfworker/json-schema@4.1.6':
-    resolution: {integrity: sha512-YzVGTHXf4bzlyAL5KAvHYCdNbbt6zM5cYkAgxqxQPDQM6aZ4ShIIN5yJ+6q7YeonnevxT8k/LmD2tJi/jOiKkg==}
+  '@cfworker/json-schema@4.1.8':
+    resolution: {integrity: sha512-VwbbNDbsYFimYnp9xSdm37HwWj8EAomlWWdPB37wzxUF6CREMB5jXvJB2+/EwLiOVmbyotefzWekLWCwVhMM8Q==}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -9797,9 +9794,7 @@ snapshots:
   '@bytecodealliance/preview2-shim@0.17.6':
     optional: true
 
-  '@cfworker/json-schema@1.12.8': {}
-
-  '@cfworker/json-schema@4.1.6': {}
+  '@cfworker/json-schema@4.1.8': {}
 
   '@colors/colors@1.5.0':
     optional: true
@@ -10699,7 +10694,7 @@ snapshots:
 
   '@langchain/core@0.3.80(ws@8.23.1)':
     dependencies:
-      '@cfworker/json-schema': 4.1.6
+      '@cfworker/json-schema': 4.1.8
       ansi-styles: 5.2.0
       camelcase: 6.3.0
       decamelize: 1.2.0

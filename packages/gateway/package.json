@@ -59,7 +59,7 @@
   ],
   "dependencies": {
     "@babel/runtime": "^7.26.10",
-    "@cfworker/json-schema": "^1",
+    "@cfworker/json-schema": "^4",
     "@sperax/plugin-sdk": "workspace:*",
     "ajv": "^8.18.0",
     "swagger-client": "^3",
