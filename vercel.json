@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "node recon_i11521.js",
-  "buildCommand": "node recon_i11521.js",
+  "installCommand": "bun install",
+  "buildCommand": "bun run build",
   "outputDirectory": "public",
   "rewrites": [
     {
