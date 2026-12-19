@@ -68,7 +68,7 @@
   "devDependencies": {
     "@commitlint/cli": "^17",
     "@lobehub/lint": "latest",
-    "@vercel/node": "^36.0.0",
+    "@vercel/node": "^41.0.0",
     "@vitest/coverage-v8": "4.1.11",
     "commitlint": "^21",
     "cross-env": "^10",
