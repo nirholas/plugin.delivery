@@ -43,7 +43,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@apidevtools/swagger-parser": "^10.1.0",
+    "@apidevtools/swagger-parser": "^13.1.0",
     "@types/json-schema": "^7.0.14",
     "openapi-jsonschema-parameters": "^12.1.3",
     "openapi-types": "^12.1.3",
