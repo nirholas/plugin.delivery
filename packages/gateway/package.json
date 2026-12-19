@@ -58,7 +58,7 @@
     "not ie <= 10"
   ],
   "dependencies": {
-    "@babel/runtime": "^7.26.10",
+    "@babel/runtime": "^8.1.8",
     "@cfworker/json-schema": "^4",
     "@sperax/plugin-sdk": "workspace:*",
     "ajv": "^8.18.0",
