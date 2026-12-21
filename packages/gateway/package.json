@@ -80,7 +80,7 @@
     "remark": "^14",
     "remark-cli": "^12",
     "semantic-release": "^21",
-    "typescript": "^5",
+    "typescript": "^6",
     "vercel": "^68.9.0",
     "vitest": "5.1.2"
   },
