@@ -69,7 +69,7 @@
     "@commitlint/cli": "^17",
     "@lobehub/lint": "latest",
     "@vercel/node": "^36.0.0",
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/coverage-v8": "5.1.2",
     "commitlint": "^21",
     "cross-env": "^10",
     "eslint": "^8",
